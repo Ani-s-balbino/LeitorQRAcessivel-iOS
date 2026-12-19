@@ -38,7 +38,7 @@ No Xcode, selecione o scheme `LeitorQRAcessivel`, escolha um simulador ou iPhone
 
 O workflow em `.github/workflows/ios.yml` é acionado em `push`, `pull_request` e manualmente. Ele instala XcodeGen, gera o projeto e compila o aplicativo para o simulador iOS sem assinatura.
 
-**Limite da automação atual:** o workflow verifica geração e compilação. O repositório não contém uma suíte XCTest ou testes de interface automatizados. Build bem-sucedido não comprova funcionamento da câmera, qualidade dos avisos, compatibilidade com VoiceOver nem comportamento em um iPhone real.
+**Limite da automação atual:** o workflow verifica geração e compilação. O repositório não contém uma suíte XCTest ou testes de interface automatizados. Build bem-sucedido não comprova funcionamento da câmera, qualidade dos avisos, compatibilidade com VoiceOver nem comportamento em um iPhone real. A autora não consegue compilar o projeto no próprio ambiente, então a compilação feita pelo GitHub Actions é a única verificação feita até agora, e o aplicativo ainda não foi executado por ela em iPhone ou simulador.
 
 Consulte o [roteiro de validação iOS](docs/VALIDACAO-IOS.md) para separar as verificações de build das verificações funcionais e de acessibilidade.
 
