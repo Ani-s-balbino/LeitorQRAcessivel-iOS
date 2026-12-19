@@ -283,7 +283,7 @@ final class LeitorViewModel: ObservableObject {
         anunciar("Procurando QR code. Mova o celular lentamente.", urgente: true)
     }
 
-    /// Diz o que o QR code é, sem abrir nada. Endereços bloqueados não são abertos.
+    /// Diz o que o QR code é, sem abrir nada. Só http, https, tel e mailto viram link; o resto é apenas mostrado.
     private func classificar(_ conteudo: String) -> Resultado {
         let texto = conteudo.trimmingCharacters(in: .whitespacesAndNewlines)
         let minusculo = texto.lowercased()

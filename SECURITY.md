@@ -17,7 +17,7 @@ Esta política cobre o código deste repositório. Ela não cobre o iOS, o recur
 
 ## Limitações conhecidas
 
-- O aplicativo **não verifica se um site é seguro**. Não existe lista de bloqueio de endereços. Um comentário no arquivo `LeitorViewModel.swift` fala em "endereços bloqueados", mas o código não implementa esse bloqueio. A decisão de abrir o link é da pessoa.
+- O aplicativo **não verifica se um site é seguro**. Não existe lista de bloqueio de endereços. A decisão de abrir o link é da pessoa.
 - Os links `tel` e `mailto` são abertos exatamente como vieram no QR code, inclusive com parâmetros adicionais, por exemplo destinatários extras em um `mailto`.
 
 ## O que reportar
