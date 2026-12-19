@@ -1,26 +1,30 @@
 # Leitor QR Acessível (iOS)
 
-Aplicativo para iPhone que ajuda pessoas cegas a encontrar, enquadrar e ler um QR code sozinhas. A câmera traseira guia a busca por voz (opcional), bips e vibração até o código estar bem enquadrado. Depois de ler, o app mostra o conteúdo com ações seguras.
+Aplicativo para iPhone que ajuda pessoas cegas a localizar, enquadrar e ler um QR Code. A câmera traseira orienta a busca por voz (opcional), bipes e vibração até o código estar bem enquadrado. Depois da leitura, o aplicativo apresenta o conteúdo e oferece ações como abrir o link, copiar, compartilhar e ouvir novamente.
 
-**Versão atual:** 1.4.0 · **Licença:** GPLv3 · **Plataforma:** iOS 16 ou superior
+**Versão configurada no projeto:** 1.4.0 · **Licença:** GPL-3.0 · **Sistema mínimo:** iOS 16.0 ou superior.
 
-Esta é a versão para iPhone. A versão para Android está no repositório [LeitorQRAcessivel](https://github.com/Ani-s-balbino/LeitorQRAcessivel).
+Esta é a implementação para iPhone. A versão Android está no repositório [LeitorQRAcessivel](https://github.com/Ani-s-balbino/LeitorQRAcessivel).
 
-## Principais funções
+## Recursos
 
 - Busca guiada com avisos de direção, distância e inclinação.
-- Feedback escolhido pela pessoa: nenhum, bips, vibração, ou vibração e bips.
-- Voz do aplicativo opcional, para quem não usa o VoiceOver.
-- Leitura do QR code com ações: abrir o link, copiar, compartilhar e ouvir novamente.
-- Parar e retomar a busca, e lanterna.
-- Dicas para captura de QR code.
-- Configurações, política de privacidade e termos, e envio de feedback por e-mail.
+- Feedback configurável: nenhum, bipes, vibração ou vibração com bipes.
+- Voz opcional do aplicativo, além do suporte ao VoiceOver.
+- Leitura de QR Code com ações para abrir, copiar, compartilhar e ouvir novamente.
+- Pausar e retomar a busca e controlar a lanterna.
+- Dicas para posicionar e capturar o código.
+- Configurações, política de privacidade, termos e envio de feedback por e-mail.
 
-## Como gerar o app
+## Requisitos de desenvolvimento
 
-O projeto usa o [XcodeGen](https://github.com/yonaskolb/XcodeGen). O arquivo `project.yml` descreve o projeto.
+- macOS com Xcode 15 ou superior.
+- [XcodeGen](https://github.com/yonaskolb/XcodeGen), usado para gerar o projeto Xcode a partir de `project.yml`.
+- iPhone com iOS 16 ou superior para validar câmera, feedback háptico e VoiceOver em dispositivo real.
 
-Em um Mac com Xcode 15 ou superior:
+## Gerar e abrir o projeto
+
+No Terminal do macOS:
 
 ```bash
 brew install xcodegen
@@ -28,19 +32,24 @@ xcodegen generate
 open LeitorQRAcessivel.xcodeproj
 ```
 
-Para rodar no iPhone, abra o projeto no Xcode, escolha seu aparelho e configure sua equipe em Signing & Capabilities. Para distribuir a outras pessoas, use o TestFlight, que exige uma conta do Apple Developer Program.
+No Xcode, selecione o scheme `LeitorQRAcessivel`, escolha um simulador ou iPhone conectado e configure **Signing & Capabilities** para executar no dispositivo.
 
-O GitHub Actions compila o projeto a cada envio, para o simulador, sem assinatura.
+## Integração contínua
 
-## Documentação
+O workflow em `.github/workflows/ios.yml` é acionado em `push`, `pull_request` e manualmente. Ele instala XcodeGen, gera o projeto e compila o aplicativo para o simulador iOS sem assinatura.
 
-- [Versionamento e histórico (Android)](https://github.com/Ani-s-balbino/LeitorQRAcessivel/blob/main/docs/VERSIONAMENTO.md)
-- [Relatório de testes 1.4.0 (Android)](https://github.com/Ani-s-balbino/LeitorQRAcessivel/blob/main/docs/RELATORIO_DE_TESTES.md)
+**Limite da automação atual:** o workflow verifica geração e compilação. O repositório não contém uma suíte XCTest ou testes de interface automatizados. Build bem-sucedido não comprova funcionamento da câmera, qualidade dos avisos, compatibilidade com VoiceOver nem comportamento em um iPhone real.
 
-## Privacidade
+Consulte o [roteiro de validação iOS](docs/VALIDACAO-IOS.md) para separar as verificações de build das verificações funcionais e de acessibilidade.
 
-Nenhum dado pessoal é coletado ou enviado. A leitura do QR code é feita no próprio aparelho.
+## Privacidade e segurança
+
+Nenhum dado pessoal é coletado ou enviado, e a leitura do QR Code é feita no próprio aparelho. O conteúdo lido pode ser um endereço ou texto de terceiros; confira a origem antes de abrir links ou executar ações. Consulte a política disponível no aplicativo e o arquivo [SECURITY.md](SECURITY.md) para relatar vulnerabilidades.
+
+## Versão Android
+
+O projeto irmão para Android contém APK de teste, relatório de testes e documentação de versionamento: [Leitor QR Acessível para Android](https://github.com/Ani-s-balbino/LeitorQRAcessivel).
 
 ## Licença
 
-Este projeto é distribuído sob a [GNU GPLv3](LICENSE). Você pode usar, estudar, modificar e redistribuir o código. Se distribuir uma versão modificada, ela também precisa ser publicada sob a GPLv3, com o código-fonte disponível.
+Este projeto é distribuído sob a [GNU General Public License v3.0](LICENSE) (GPL-3.0). Você pode usar, estudar, modificar e redistribuir o código. Se distribuir uma versão modificada, ela também precisa ser publicada sob a GPL-3.0, com o código-fonte disponível.
