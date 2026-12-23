@@ -77,3 +77,17 @@ Uma rodada só deve ser declarada concluída quando:
 - a documentação indicar modelo, versão do iOS e commit testados.
 
 Não use “testado com VoiceOver” quando a validação tiver ocorrido apenas no simulador sem VoiceOver ou por inspeção de código.
+
+
+## 7. Evidência automatizada registrada — 23/12/2026
+
+- **Workflow:** Build iOS, execução #22.
+- **Execução:** https://github.com/Ani-s-balbino/LeitorQRAcessivel-iOS/actions/runs/51379016200
+- **Commit:** \`cfcc232a0a69d22e1d20bf22bdfda6fe956fa5ec\`.
+- **Runner:** macOS 26.7.3, imagem \`macos-26-arm64\`.
+- **Xcode:** 26.6.
+- **Resultado:** sucesso.
+- **Etapas concluídas:** checkout, instalação do XcodeGen, geração do projeto e compilação para iOS Simulator com \`CODE_SIGNING_ALLOWED=NO\`.
+- **Defeito corrigido:** o catálogo de assets não continha \`AppIcon\`; o Xcode interrompia a compilação com código 65. Foi adicionado \`AppIcon.appiconset\`, com imagem PNG 1024 × 1024 e manifesto do asset catalog.
+
+Esta evidência comprova que o projeto gera e compila no runner citado. Não comprova instalação em iPhone físico, funcionamento da câmera, áudio, vibração, navegação real com VoiceOver ou comportamento de acessibilidade em dispositivo. Esses critérios continuam como validação pendente, não como aprovados.
