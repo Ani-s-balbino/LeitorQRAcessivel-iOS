@@ -16,6 +16,10 @@ Esta é a implementação para iPhone. A versão Android está no repositório [
 - Dicas para posicionar e capturar o código.
 - Configurações, política de privacidade, termos e envio de feedback por e-mail.
 
+## Identidade visual
+
+A cor de destaque adaptativa segue a identidade Ameixa e Cacau: ameixa `#6D3F67` no tema claro e ameixa clara `#C69AC0` no tema escuro. O iOS continua utilizando as superfícies e cores de sistema, preservando aparência dinâmica, VoiceOver e preferências do usuário. A cor fica no asset `AccentColor`.
+
 ## Requisitos de desenvolvimento
 
 - macOS com Xcode 15 ou superior.
