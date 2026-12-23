@@ -15,6 +15,7 @@ struct LeitorQRAcessivelApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .tint(Color.accentColor)
         }
     }
 }
